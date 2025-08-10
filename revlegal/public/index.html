@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>RevLegal Consultancy</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --primary: #408cff;
+      --secondary: #4ca473;
+      --accent: #f2f4f8;
+      --text: #222b45;
+      --muted: #7a7a97;
+      --white: #fff;
+      --shadow: 0 2px 10px rgba(64,140,255,0.08);
+      --radius: 18px;
+      --max-content-width: 1200px;
+      --logo-height: 80px;
+    }
+    * {margin: 0; padding: 0; box-sizing: border-box;}
+    html, body {height: 100%; scroll-behavior: smooth; background: linear-gradient(135deg, #f9fbfc 60%, #eef7fd 100%);}
+    body {
+      font-family: 'Inter', Arial, sans-serif;
+      color: var(--text);
+      min-height: 100vh;
+      /* Padded equal to header for all devices - default desktop */
+      padding-top: var(--logo-height);
+    }
+    @media(max-width: 900px){
+      body { padding-top: 72px; }
+    }
+    @media(max-width: 600px){
+      body { padding-top: 68px; }
+    }
+
+    .container {
+      max-width: var(--max-content-width);
+      margin: 0 auto;
+      width: 100%;
+      padding: 0 20px;
+      box-sizing: border-box;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    header {
+      background: var(--white);
+      box-shadow: var(--shadow);
+      width: 100%;
+      height: var(--logo-height);
+      position: fixed;
+      top: 0;
+      left: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      transition: height 0.2s;
+    }
+    .container.nav {
+      flex-direction: row;
+      justify-content: space-between;
+      align-items: center;
+      height: 100%;
+      width: 100%;
+      padding: 0 20px;
+      position: relative;
+    }
+    .header-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 7px 0;
+      height: 100%;
+    }
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      height: 100%;
+      /* Move logo left on desktop, neutral in mobile */
+      margin-left: -28px;
+    }
+    @media(max-width: 900px){
+      .nav-logo { margin-left: 0; }
+    }
+    .nav-logo img {
+      width: var(--logo-height);
+      height: var(--logo-height);
+      object-fit: contain;
+      border-radius: 10px;
+      display: block;
+    }
+    .nav-logo-text {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      min-width: 0;
+    }
+    .nav-logo-title {
+      font-weight: 800;
+      font-size: 1.13rem;
+      letter-spacing:-0.5px;
+      white-space: nowrap;
+      line-height: 1.18;
+    }
+    .nav-logo-subtitle {
+      color: var(--muted);
+      font-size: 0.87rem;
+      margin-top: -2px;
+      line-height: 1.12;
+      white-space: nowrap;
+    }
+
+    .hamburger {
+      display: none;
+      position: relative;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      width: 42px;
+      height: 42px;
+      background: transparent;
+      border: none;
+      margin-left: 13px;
+      cursor: pointer;
+      z-index: 1101;
+    }
+    .hamburger span {
+      display: block;
+      height: 3.5px;
+      width: 27px;
+      border-radius: 2px;
+      background: var(--primary);
+      margin: 4px 0;
+      transition: all 0.25s;
+    }
+    .hamburger.active span:nth-child(1) {
+      transform: translateY(8px) rotate(45deg);
+    }
+    .hamburger.active span:nth-child(2) {
+      opacity: 0;
+    }
+    .hamburger.active span:nth-child(3) {
+      transform: translateY(-8px) rotate(-45deg);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 34px;
+      font-size: 1.08rem;
+      font-weight: 600;
+      margin-left: 16px;
+      background: transparent;
+      position: static;
+      transition: max-height 0.35s cubic-bezier(.23,1.29,.53,1.18), padding 0.16s;
+      box-shadow: none;
+      border-radius: 0;
+      padding: 0;
+    }
+    .nav-links a {
+      text-decoration: none;
+      color: var(--muted);
+      border-radius: 7px;
+      padding: 2px 7px;
+      transition: color 0.16s, background 0.14s;
+      display: block;
+    }
+    .nav-links a:hover, .nav-links a.active {
+      color: var(--primary);
+      background: #f3faff;
+    }
+
+    .btn-primary.nav-cta {
+      border: none;
+      background: var(--primary);
+      color: #fff;
+      font-weight: 700;
+      padding: 12px 30px;
+      border-radius: var(--radius);
+      font-size: 1.09rem;
+      box-shadow: 0 2px 12px rgba(64,140,255,0.10);
+      transition: background 0.18s, box-shadow 0.18s;
+      white-space: nowrap;
+      margin-left: auto;
+      display: block;
+    }
+    .btn-primary.nav-cta:hover {
+      background: #2e70d7;
+      box-shadow: 0 2px 18px rgba(64,140,255,0.13);
+    }
+    .nav-links {
+      width: auto;
+      flex-direction: row;
+      justify-content: center;
+      align-items: center;
+      gap: 38px;
+      padding: 0;
+      background: transparent;
+      position: static;
+      box-shadow: none;
+      border-radius: 0;
+      max-height: none;
+      overflow: visible;
+      margin-left: 0;
+      border-top: none;
+    }
+    .btn-primary.nav-cta.mobile-only {
+      display: none;
+      width: 90%;
+      margin: 14px auto 0 auto;
+      font-size: 1.12rem;
+    }
+    .header-row { flex-direction: row; }
+    @media(max-width: 900px) {
+      .header-row { flex-direction: row; align-items: center; gap: 10px; }
+      .hamburger {display: flex;}
+      .nav-links {
+        position: absolute;
+        top: 100%;
+        left: 0; right: 0;
+        width: 100vw; min-width: 200px;
+        background: #fff;
+        flex-direction: column;
+        align-items: center;
+        gap: 22px;
+        max-height: 0;
+        overflow: hidden;
+        z-index: 1102;
+        border-radius: 0 0 14px 14px;
+        box-shadow: 0 10px 28px rgba(64,140,255,0.08);
+        padding: 0;
+        margin-left: 0;
+        border-top: 1px solid #f0f2fa;
+        transition: max-height 0.27s cubic-bezier(.23,1.29,.53,1.18), padding 0.13s;
+      }
+      .nav-links.open {padding: 15px 0 17px 0; max-height: 230px;}
+      .btn-primary.nav-cta:not(.mobile-only) {display: none;}
+      .btn-primary.nav-cta.mobile-only {display: block;}
+    }
+    @media(min-width: 901px) {
+      .btn-primary.nav-cta.mobile-only {display: none !important;}
+    }
+    @media(max-width: 600px){
+      .container {padding: 0 8px;}
+      .container.nav {padding: 0 8px;}
+      .header-row {gap: 4px;}
+      .nav-logo img {width: 64px; height: 64px;}
+    }
+
+    /* HERO (Untouched for brevity) */
+    .hero {min-height: 100vh;width: 100%;display: flex;flex-direction: column;justify-content: center;}
+    .hero .container {min-height: 100vh;justify-content: center;align-items: center;display: flex;flex-direction: column;}
+    .badge {display: inline-block;font-size: 1.07rem;font-weight: 600;color: var(--primary);background: #e9f3ff;padding: 9px 28px;border-radius: 28px;margin-bottom: 23px;letter-spacing: 0.04em;}
+    .hero h1 {font-size: clamp(2rem, 6vw, 3.2rem);font-weight: 800;letter-spacing: -2px;color: var(--text);margin-bottom: 7px;line-height: 1.1;text-align: center;}
+    .hero .gradient {background: linear-gradient(90deg, #408CFF 50%, #6cc2b6 75%, #bdb36a 100%);-webkit-background-clip: text;-webkit-text-fill-color: transparent;background-clip: text;}
+    .hero .subtitle {color: var(--muted);font-size: 1.15rem;max-width: 480px;margin: 8px auto 10px auto;text-align: center;}
+    .hero .link {color: var(--primary);text-decoration: underline;cursor: pointer;font-weight: 600;font-size: 1.03rem;display: inline-block;margin-bottom: 20px;}
+    .service-tags {margin: 32px 0 24px 0;display: flex;gap: 16px;justify-content: center;flex-wrap: wrap;}
+    .service-tag {background: #f4f8ff;padding: 10px 20px;border-radius: 30px;font-size: 1.06rem;color: var(--primary);border: 1px solid #e4ebfb;display: flex;align-items: center;gap: 8px;white-space: nowrap;}
+    .hero-cta {display: flex;gap: 17px;justify-content: center;margin-top: 22px;flex-wrap: wrap;}
+    .btn-primary, .btn-secondary {font-family: inherit;border: none;outline: none;font-weight: 700;font-size: 1.09rem;border-radius: var(--radius);box-shadow: 0 2px 10px rgba(64,140,255,0.12);transition: background 0.18s, color 0.18s, box-shadow 0.18s;padding: 12px 29px;cursor: pointer;}
+    .btn-primary {background: var(--primary);color: #fff;}
+    .btn-primary:hover {background: #2e70d7;}
+    .btn-secondary {background: #eff1ff;color: var(--primary);}
+    .btn-secondary:hover {background: #dbe9ff;color: #2565ae;}
+    .core {background: #fafbfc;width: 100%;padding: 58px 0 75px 0;display: flex;flex-direction: column;align-items: center;}
+    .core h2, .core .subtitle {text-align: center;}
+    .core h2 {font-size: clamp(1.5rem, 3vw, 2.4rem);font-weight: 800;margin-bottom: 18px;}
+    .core .subtitle {color: var(--muted);font-size: 1.12rem;margin-bottom: 44px;max-width: 600px;}
+    .core-services {display: grid;grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));gap: 34px;justify-content: center;align-items: start;width: 100%;max-width: 1000px;margin: 0 auto;}
+    .core-card {background: #fff;border-radius: var(--radius);box-shadow: var(--shadow);padding: 32px 22px 28px 22px;display: flex;flex-direction: column;align-items: center;text-align: center;gap: 10px;min-height: 245px;max-width: 340px;margin: 0 auto;}
+    .core-card .icon {width: 38px;height: 38px;border-radius: 10px;display: flex;justify-content: center;align-items: center;font-size: 1.65rem;margin-bottom: 6px;}
+    .core-card .icon.blue {background: #e8f2ff; color: #408cff;}
+    .core-card .icon.green {background: #eaf7ee; color: #4ca473;}
+    .core-card .icon.purple {background: #eceaff; color: #6c4cff;}
+    .core-card .icon.orange {background: #ffefe3; color: #ff9955;}
+    .core-card .icon.violet {background: #edefff; color: #6074ff;}
+    .core-card h3 {font-size: 1.14rem;font-weight: 850;margin-top: 2px;}
+    .core-card ul {margin-top: 10px;list-style: none;padding-left: 0;}
+    .core-card ul li {color: var(--muted);padding: 4px 0;font-size: 1.01rem;}
+    .core-card ul li:before {content: '✔';color: #40ac70;font-weight: bold;margin-right: 4px;display: inline-block;width: 18px;}
+    .excellence {width: 100%;min-height: 100vh;padding: 65px 0 52px 0;display: flex;align-items: center;justify-content: center;}
+    .excellence-content {width: 100%;max-width: 1100px;display: flex;flex-wrap: wrap;justify-content: center;align-items: center;gap: 46px;}
+    .excellence-text {flex: 1 1 350px;max-width: 500px;justify-content: center;align-items: center;display: flex;flex-direction: column;text-align: center;margin-bottom: 24px;}
+    .badge-excellence {display: inline-block;margin-bottom: 10px;color: var(--primary);font-size: 1.02rem;background: #e9f3ff;padding: 8px 18px;border-radius: 24px;font-weight: 600;}
+    .excellence-text h2 {font-size: clamp(1.28rem, 4vw, 2rem);font-weight: 830;color: var(--text);margin-bottom: 6px;}
+    .excellence-text h2 .gradient {background: linear-gradient(90deg, #408CFF 60%, #6cc2b6 85%);-webkit-background-clip: text;-webkit-text-fill-color: transparent;background-clip: text;}
+    .excellence-text p {color: var(--muted);margin-top: 12px;font-size: 1.09rem;margin-bottom: 0;line-height: 1.6;}
+    .metrics {display: flex;flex-wrap: wrap;gap: 24px;justify-content: center;align-items: center;width: 100%;}
+    .metric-card {background: #fff;box-shadow: 0 1px 5px rgba(136, 193, 255, 0.14);border-radius: 13px;padding: 20px 22px;min-width: 135px;min-height: 90px;text-align: center;display: flex;flex-direction: column;justify-content: center;align-items: center;}
+    .metric-card span {font-size: 1.39rem;font-weight: 800;color: var(--primary);margin-bottom: 2px;}
+    .metric-card small {color: var(--muted);font-weight: 600;font-size: 0.97rem;letter-spacing: .01em;}
+    .contact {min-height: 100vh;width: 100%;padding: 44px 0 75px 0;text-align: center;background: #eef5fb;display: flex;flex-direction: column;align-items: center;justify-content: center;}
+    .contact h2 {font-size: clamp(1.36rem, 3vw, 2.14rem);font-weight: 830;margin-bottom: 8px;}
+    .contact .subtitle {color: var(--muted);font-size: 1.13rem;margin-bottom: 38px;max-width: 520px;margin-left: auto;margin-right: auto;}
+    .contact-methods {width: 100%;display: flex;justify-content: center;align-items: flex-start;gap: 38px;flex-wrap: wrap;margin-bottom: 29px;box-sizing: border-box;}
+    .contact-card {background: #fff;box-shadow: var(--shadow);border-radius: 15px;width: 210px;min-width: 140px;padding: 21px;display: flex;flex-direction: column;align-items: center;justify-content: center;text-align: center;margin: 0 auto;}
+    @media (max-width: 700px) {.contact-methods {justify-content: center;gap: 16px;}.contact-card {max-width: 95vw;width: 98%;margin-left: auto;margin-right: auto;}}
+    @media (max-width: 470px) {.contact-methods {gap: 9px;}.contact-card {padding: 11px;}}
+
+  </style>
+</head>
+<body>
+  <!-- Header / Navbar -->
+  <header>
+    <div class="container nav">
+      <div class="header-row">
+        <div class="nav-logo">
+          <img src="./final logo.png" alt="RevLegal Logo" />
+          <div class="nav-logo-text">
+            <span class="nav-logo-title">RevLegal</span>
+            <span class="nav-logo-subtitle">Consultancy</span>
+          </div>
+        </div>
+        <button class="hamburger" id="hamburger" aria-label="Toggle navigation" aria-expanded="false" aria-controls="mobile-nav">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+      <nav class="nav-links" id="mobile-nav">
+        <a href="#services">Services</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+  <!-- Hero Section -->
+  <section class="hero" id="home" aria-label="Hero Section">
+    <div class="container">
+        <br><br><br>
+      <div class="badge" aria-live="polite"><center>Premium Legal Consultancy</center></div>
+      <h1>Where Law Meets</h1>
+      <h1><span class="gradient">Business Strategy</span></h1>
+      <div class="subtitle">
+        We help businesses at every stage — from structuring and compliance to growth and transformation.
+      </div>
+      <a class="link" href="#" tabindex="0"><center>Your trusted legal partner for strategic business success.</center></a>
+      <div class="service-tags">
+        <span class="service-tag"><span aria-hidden="true">📜</span>Corporate Laws</span>
+        <span class="service-tag"><span aria-hidden="true">🏛️</span>Business Structuring</span>
+        <span class="service-tag"><span aria-hidden="true">✍️</span>Legal Drafting</span>
+        <span class="service-tag"><span aria-hidden="true">👥</span>Legal Risk Advisory</span>
+      </div>
+      <div class="hero-cta">
+        <button class="btn-primary" type="button">Schedule Consultation</button>
+        
+      </div>
+    </div>
+  </section>
+  <!-- Core Legal Services -->
+  <section class="core" id="services" aria-label="Core Legal Services">
+    <div class="container">
+      <h2>Core Legal Services</h2>
+      <div class="subtitle">Comprehensive legal solutions tailored to your business needs</div>
+      <div class="core-services">
+        <article class="core-card" role="region" aria-labelledby="core1-title">
+          <div class="icon blue" aria-hidden="true">📜</div>
+          <h3 id="core1-title">Corporate Law & Governance</h3>
+          <ul>
+            <li>Company Incorporation</li>
+            <li>Board Governance</li>
+            <li>Compliance Management</li>
+            <li>Corporate Restructuring</li>
+          </ul>
+        </article>
+        <article class="core-card" role="region" aria-labelledby="core2-title">
+          <div class="icon green" aria-hidden="true">🏛️</div>
+          <h3 id="core2-title">Business Structuring & Strategy</h3>
+          <ul>
+            <li>Entity Structure Design</li>
+            <li>Cross-border Transactions</li>
+            <li>Tax Optimization</li>
+            <li>Strategic Planning</li>
+          </ul>
+        </article>
+        <article class="core-card" role="region" aria-labelledby="core3-title">
+          <div class="icon purple" aria-hidden="true">✍️</div>
+          <h3 id="core3-title">Contracts & Legal Drafting</h3>
+          <ul>
+            <li>Commercial Contracts</li>
+            <li>NDAs & MoUs</li>
+            <li>Employment Agreements</li>
+            <li>Partnership Deeds</li>
+          </ul>
+        </article>
+        <article class="core-card" role="region" aria-labelledby="core4-title">
+          <div class="icon orange" aria-hidden="true">🚀</div>
+          <h3 id="core4-title">Startup Legal Support</h3>
+          <ul>
+            <li>Startup Incorporation</li>
+            <li>Co-founder Agreements</li>
+            <li>Investment Docs</li>
+            <li>Legal Advisory</li>
+          </ul>
+        </article>
+        <article class="core-card" role="region" aria-labelledby="core5-title">
+          <div class="icon violet" aria-hidden="true">🛡️</div>
+          <h3 id="core5-title">Regulatory Compliance & Advisory</h3>
+          <ul>
+            <li>Regulatory Compliance</li>
+            <li>SEBI Regulations</li>
+            <li>RBI Guidelines</li>
+            <li>Risk Assessment</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+  <!-- Legal Excellence -->
+  <section class="excellence" id="about" aria-label="Legal Excellence">
+    <div class="container excellence-content">
+      <div class="excellence-text">
+        <div class="badge-excellence" aria-live="polite">Excellence & Trust</div>
+        <h2>Legal Excellence for <span class="gradient">Modern Business</span></h2>
+        <p>
+          RevLegal Consultancy bridges the gap between complex legal requirements and business strategy. Our expertise spans corporate governance, regulatory compliance, and strategic business structuring.<br><br>
+          From startups seeking incorporation to established corporations navigating regulatory landscapes, we provide tailored legal solutions that drive business success.
+        </p>
+      </div>
+      <div class="metrics" role="list">
+       
+        <div class="metric-card" role="listitem">
+          <span>6+</span>
+          <small>Years Experience</small>
+        </div>
+      
+        <div class="metric-card" role="listitem">
+          <span>24/7</span>
+          <small>Support</small>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- Contact Section -->
+  <section class="contact" id="contact" aria-label="Contact Section">
+    <div class="container">
+      <h2>Ready to Transform <span class="gradient">Your Business?</span></h2>
+      <div class="subtitle">
+        Connect with our legal experts for a consultation tailored to your business needs
+      </div>
+      <div class="contact-methods">
+      
+        <address class="contact-card" role="article">
+          <div class="icon" aria-hidden="true">✉️</div>
+          <span>Email Us</span>
+          <p><a href="mailto:contact@revlegal.com" style="color: var(--muted); text-decoration:none;">revlegalconsultancy@gmail.com</a></p>
+        </address>
+      
+      </div>
+     
+    </div>
+  </section>
+  <script>
+    // Hamburger menu for mobile navigation
+    const hamburger = document.getElementById('hamburger');
+    const navLinks = document.getElementById('mobile-nav');
+    hamburger.addEventListener('click', function() {
+      hamburger.classList.toggle('active');
+      navLinks.classList.toggle('open');
+      if(navLinks.classList.contains('open')) {
+        hamburger.setAttribute('aria-expanded', 'true');
+      } else {
+        hamburger.setAttribute('aria-expanded', 'false');
+      }
+    });
+
+    // Navbar shadow on scroll
+    window.addEventListener('scroll', () => {
+      const nav = document.querySelector('header');
+      if (window.scrollY > 80) {
+        nav.style.boxShadow = '0 4px 28px rgba(64,140,255,0.16)';
+      } else {
+        nav.style.boxShadow = 'var(--shadow)';
+      }
+    });
+    // Smooth scrolling for nav links
+    document.querySelectorAll('.nav-links a, .nav-links .btn-primary.nav-cta').forEach(link => {
+      link.addEventListener('click', e => {
+        if (link.matches('a')) e.preventDefault();
+        let toHref = link.getAttribute('href');
+        if (!toHref) toHref = '#contact';
+        const target = document.querySelector(toHref);
+        if (target) {
+          navLinks.classList.remove('open');
+          hamburger.classList.remove('active');
+          hamburger.setAttribute('aria-expanded', 'false');
+          target.scrollIntoView({ behavior: 'smooth' });
+        }
+      });
+    });
+    // All page CTA buttons scroll to contact
+    document.querySelectorAll('.btn-primary:not(.nav-cta), .btn-secondary').forEach(btn => {
+      btn.addEventListener('click', e => {
+        if (/consultation|journey/i.test(btn.textContent)) {
+          e.preventDefault();
+          const contact = document.querySelector('#contact');
+          if (contact) contact.scrollIntoView({ behavior: 'smooth' });
+        }
+      });
+    });
+  </script>
+</body>
+</html>
